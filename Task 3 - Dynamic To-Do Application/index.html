@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="TaskFlow — a clean, responsive task manager.">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">T</span> taskflow<span class="brand-dot">.</span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Task filters">
+        <button class="nav-item active" data-filter="all"><span>▦</span> All tasks <b id="allNavCount">0</b></button>
+        <button class="nav-item" data-filter="active"><span>◷</span> In progress <b id="activeNavCount">0</b></button>
+        <button class="nav-item" data-filter="completed"><span>✓</span> Completed <b id="completedNavCount">0</b></button>
+      </nav>
+      <div class="sidebar-label category-label">CATEGORIES</div>
+      <nav class="side-nav" aria-label="Category filters">
+        <button class="nav-item category-nav" data-category="work"><span class="category-dot work-dot"></span> Work</button>
+        <button class="nav-item category-nav" data-category="personal"><span class="category-dot personal-dot"></span> Personal</button>
+        <button class="nav-item category-nav" data-category="urgent"><span class="category-dot urgent-dot"></span> Urgent</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-tip"><span>✦</span><strong>Small steps add up.</strong><p>Stay focused, keep moving, and make progress every day.</p></div>
+        <div class="profile"><div class="avatar">SM</div><div><strong>My workspace</strong><small>Personal task manager</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="date-label" id="todayLabel">YOUR WORKSPACE</p><h1>Good work starts <span>with a plan.</span></h1></div>
+        <div class="topbar-mark">TASK MANAGER <span>●</span></div>
+      </header>
+
+      <section class="overview" aria-label="Task overview">
+        <article class="stat-card"><div class="stat-icon total-icon">▦</div><div><p>Total tasks</p><strong id="totalCount">0</strong><small>All your tasks</small></div></article>
+        <article class="stat-card"><div class="stat-icon active-icon">◷</div><div><p>In progress</p><strong id="activeCount">0</strong><small>Still to complete</small></div></article>
+        <article class="stat-card"><div class="stat-icon done-icon">✓</div><div><p>Completed</p><strong id="completedCount">0</strong><small>Tasks finished</small></div></article>
+        <article class="stat-card progress-card"><div class="progress-top"><p>Overall progress</p><strong id="progressPercent">0%</strong></div><div class="progress-track"><span id="progressBar"></span></div><small id="progressMessage">A fresh start. Add your first task.</small></article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR TASK LIST</p><h2>Manage your tasks</h2></div><span class="task-count" id="visibleCount">0 tasks</span></div>
+
+        <form class="task-form" id="taskForm">
+          <label class="sr-only" for="taskInput">Task title</label>
+          <input id="taskInput" type="text" maxlength="100" placeholder="What needs to get done?" autocomplete="off" required>
+          <label class="sr-only" for="categoryInput">Category</label>
+          <select id="categoryInput"><option value="work">Work</option><option value="personal">Personal</option><option value="urgent">Urgent</option></select>
+          <label class="sr-only" for="priorityInput">Priority</label>
+          <select id="priorityInput"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select>
+          <label class="sr-only" for="dueDateInput">Due date</label>
+          <input id="dueDateInput" type="date" aria-label="Due date">
+          <button class="add-button" type="submit"><span>＋</span> Add task</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter tasks">
+            <button class="filter-tab selected" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="active">Active</button>
+            <button class="filter-tab" data-filter="completed">Completed</button>
+          </div>
+          <div class="toolbar-actions">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+            <button id="clearCompleted" class="text-button" type="button">Clear completed</button>
+          </div>
+        </div>
+
+        <div class="list-header"><span>TASK</span><span>CATEGORY</span><span>PRIORITY</span><span>DUE DATE</span><span>ACTIONS</span></div>
+        <ul class="task-list" id="taskList" aria-live="polite"></ul>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">✓</div><h3>Nothing here yet</h3><p>Add a task above or choose another filter.</p></div>
+        <div class="panel-footer"><span id="footerSummary">Your tasks are saved automatically on this device.</span><button id="clearAll" class="clear-all" type="button">Clear all tasks</button></div>
+      </section>
+      <footer class="app-footer"><span>TaskFlow</span><span>Plan clearly. Work calmly. Finish strong.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

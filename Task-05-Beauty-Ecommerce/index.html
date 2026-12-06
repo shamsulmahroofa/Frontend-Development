@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="GlowCart - Shop skincare, makeup, haircare and beauty essentials online.">
+
+    <title>GlowCart | Beauty & Skincare Store</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =================================
+         MAIN HEADER
+    ================================== -->
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <!-- Logo -->
+
+            <a href="#" class="logo">
+                <img src="assets/logo.png" alt="GlowCart Beauty Store Logo">
+            </a>
+
+
+            <!-- Delivery Location -->
+
+            <div class="delivery-location">
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <span>Delivering to</span>
+                    <strong>Sri Lanka</strong>
+                </div>
+            </div>
+
+
+            <!-- Search Form -->
+
+            <form class="search-form" id="search-form">
+
+                <select id="search-category" aria-label="Search category">
+                    <option value="all">All</option>
+                    <option value="skincare">Skincare</option>
+                    <option value="makeup">Makeup</option>
+                    <option value="haircare">Haircare</option>
+                    <option value="fragrance">Fragrance</option>
+                </select>
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search beauty products..."
+                    aria-label="Search beauty products"
+                >
+
+                <button type="submit" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
+
+
+            <!-- Account -->
+
+            <a href="#" class="header-account">
+                <i class="fa-regular fa-user"></i>
+
+                <div>
+                    <span>Hello, Guest</span>
+                    <strong>My Account</strong>
+                </div>
+            </a>
+
+
+            <!-- Shopping Cart -->
+
+            <a href="#cart" class="header-cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span class="cart-count" id="cart-count">0</span>
+
+                <strong>Cart</strong>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         CATEGORY NAVIGATION
+    ================================== -->
+
+    <nav class="category-nav">
+
+        <div class="nav-container">
+
+            <a href="#products">
+                <i class="fa-solid fa-bars"></i>
+                All Products
+            </a>
+
+            <a href="#skincare">Skincare</a>
+
+            <a href="#makeup">Makeup</a>
+
+            <a href="#haircare">Haircare</a>
+
+            <a href="#fragrance">Fragrance</a>
+
+            <a href="#offers">Special Offers</a>
+
+            <a href="#products">Best Sellers</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-container">
+
+
+        <!-- Hero Banner -->
+
+        <section class="hero-banner" id="offers">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    YOUR BEAUTY DESTINATION
+                </span>
+
+                <h1>
+                    Discover Your
+                    <span>Natural Glow.</span>
+                </h1>
+
+                <p>
+                    Explore premium skincare, makeup and beauty
+                    essentials selected just for you.
+                </p>
+
+                <a href="#products" class="hero-button">
+                    Shop Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+    <img
+        src="https://naliaskin.com/cdn/shop/files/plump-party-2267199.jpg?v=1781134146&width=500"
+        alt="Premium skincare serum and moisturizer collection"
+    >
+</div>
+
+        </section>
+
+
+        <!-- Store Introduction -->
+
+        <section class="store-intro">
+
+            <div>
+                <h2>Beauty & Personal Care</h2>
+
+                <p>
+                    Discover products that make you feel confident
+                    every day.
+                </p>
+            </div>
+
+            <span class="product-total" id="product-total">
+                8 Products
+            </span>
+
+        </section>
+
+
+        <!-- =================================
+             PRODUCT LAYOUT
+        ================================== -->
+
+        <section class="shop-layout" id="products">
+
+
+            <!-- SIDEBAR FILTERS -->
+
+            <aside class="filter-sidebar">
+
+                <div class="filter-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-filter"></i>
+                        Filters
+                    </h3>
+
+                    <button type="button" id="clear-filters">
+                        Clear All
+                    </button>
+
+                </div>
+
+
+                <!-- Categories -->
+
+                <div class="filter-group">
+
+                    <h4>Categories</h4>
+
+                    <label>
+                        <input type="checkbox" class="category-filter"
+                            value="skincare">
+                        Skincare
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="category-filter"
+                            value="makeup">
+                        Makeup
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="category-filter"
+                            value="haircare">
+                        Haircare
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="category-filter"
+                            value="fragrance">
+                        Fragrance
+                    </label>
+
+                </div>
+
+
+                <!-- Price Filter -->
+
+                <div class="filter-group">
+
+                    <h4>Price Range</h4>
+
+                    <label>
+                        <input type="radio" name="price-filter"
+                            value="all" checked>
+                        All Prices
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price-filter"
+                            value="0-1000">
+                        Under Rs. 1,000
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price-filter"
+                            value="1000-3000">
+                        Rs. 1,000 - 3,000
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price-filter"
+                            value="3000-5000">
+                        Rs. 3,000 - 5,000
+                    </label>
+
+                    <label>
+                        <input type="radio" name="price-filter"
+                            value="5000+">
+                        Rs. 5,000 and above
+                    </label>
+
+                </div>
+
+
+                <!-- Rating Filter -->
+
+                <div class="filter-group">
+
+                    <h4>Customer Rating</h4>
+
+                    <label>
+                        <input type="radio" name="rating-filter"
+                            value="0" checked>
+                        All Ratings
+                    </label>
+
+                    <label>
+                        <input type="radio" name="rating-filter"
+                            value="4">
+                        ⭐ 4 Stars & Above
+                    </label>
+
+                    <label>
+                        <input type="radio" name="rating-filter"
+                            value="3">
+                        ⭐ 3 Stars & Above
+                    </label>
+
+                </div>
+
+
+                <!-- Availability -->
+
+                <div class="filter-group">
+
+                    <h4>Availability</h4>
+
+                    <label>
+                        <input type="checkbox" id="stock-filter">
+                        In Stock Only
+                    </label>
+
+                </div>
+
+            </aside>
+
+
+            <!-- PRODUCT CONTENT -->
+
+            <div class="product-content">
+
+
+                <!-- Product Toolbar -->
+
+                <div class="product-toolbar">
+
+                    <div>
+                        <h3>Explore Products</h3>
+
+                        <p id="results-message">
+                            Showing all beauty products
+                        </p>
+                    </div>
+
+
+                    <div class="sort-container">
+
+                        <label for="sort-products">
+                            Sort by:
+                        </label>
+
+                        <select id="sort-products">
+
+                            <option value="featured">
+                                Featured
+                            </option>
+
+                            <option value="price-low">
+                                Price: Low to High
+                            </option>
+
+                            <option value="price-high">
+                                Price: High to Low
+                            </option>
+
+                            <option value="rating">
+                                Customer Rating
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Product Grid -->
+
+                <div class="product-grid" id="product-grid">
+
+
+                    <!-- PRODUCT 1 -->
+
+                    <article class="product-card"
+                        data-category="skincare">
+
+                        <span class="product-badge">BEST SELLER</span>
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://hl-skincare.com.au/cdn/shop/collections/Vitalise-logo-04.jpg?v=1679496342"
+         alt="Hydrating face serum">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">SKINCARE</span>
+
+                            <h4>Hydrating Face Serum</h4>
+
+                            <div class="product-rating">
+                                ⭐⭐⭐⭐⭐ <span>(124)</span>
+                            </div>
+
+                            <div class="product-price">
+                                Rs. 2,450
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 2 -->
+
+                    <article class="product-card"
+                        data-category="makeup">
+
+                        <span class="product-badge new-badge">NEW</span>
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://images-static.nykaa.com/media/catalog/product/c/8/c8a5c4dNYPAC00001342_4.jpg"
+         alt="Professional lip palette">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">MAKEUP</span>
+
+                            <h4>Matte Liquid Lipstick</h4>
+
+                            <div class="product-rating">
+    ⭐⭐⭐☆☆ <span>(86)</span>
+</div>
+
+                            <div class="product-price">
+                                Rs. 1,250
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 3 -->
+
+                    <article class="product-card"
+                        data-category="skincare">
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://naliaskin.com/cdn/shop/files/plump-party-2267199.jpg?v=1781134146&width=500"
+         alt="Daily moisturizing skincare collection">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">SKINCARE</span>
+
+                            <h4>Daily Moisturizing Cream</h4>
+
+                            <div class="product-rating">
+                                ⭐⭐⭐⭐⭐ <span>(210)</span>
+                            </div>
+
+                            <div class="product-price">
+                                Rs. 1,850
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 4 -->
+
+                    <article class="product-card"
+                        data-category="haircare">
+
+                        <span class="product-badge">POPULAR</span>
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://image.msscdn.net/images/goods_img/20240919/4443847/4443847_17267210280581_500.jpg"
+         alt="Hair repair shampoo">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">HAIRCARE</span>
+
+                            <h4>Argan Hair Repair Shampoo</h4>
+
+                            <div class="product-rating">
+    ⭐⭐⭐☆☆ <span>(86)</span>
+</div>
+
+                            <div class="product-price">
+                                Rs. 2,100
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 5 -->
+
+                    <article class="product-card"
+                        data-category="fragrance">
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://www.publicdomainpictures.net/pictures/690000/velka/pink-perfume-bottle.jpg"
+         alt="Pink floral perfume">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">FRAGRANCE</span>
+
+                            <h4>Floral Signature Perfume</h4>
+
+                            <div class="product-rating">
+                                ⭐⭐⭐⭐⭐ <span>(76)</span>
+                            </div>
+
+                            <div class="product-price">
+                                Rs. 5,500
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 6 -->
+
+                    <article class="product-card"
+                        data-category="skincare">
+
+                        <span class="product-badge new-badge">NEW</span>
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://eu.zelens.com/cdn/shop/files/Zelens-Daily-Defence-Sunscreen-SPF-50_MU.jpg?v=1751456673"
+         alt="SPF 50 sunscreen">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">SKINCARE</span>
+
+                            <h4>SPF 50 Sun Protection Cream</h4>
+
+                            <div class="product-rating">
+                                ⭐⭐⭐⭐⭐ <span>(165)</span>
+                            </div>
+
+                            <div class="product-price">
+                                Rs. 2,950
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 7 -->
+
+                    <article class="product-card"
+                        data-category="makeup">
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/73db46160812795.63bb3bb504309.jpg"
+         alt="Beauty and haircare product collection">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">MAKEUP</span>
+
+                            <h4>Professional Makeup Palette</h4>
+
+                            <div class="product-rating">
+                                ⭐⭐⭐⭐☆ <span>(59)</span>
+                            </div>
+
+                            <div class="product-price">
+                                Rs. 3,750
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRODUCT 8 -->
+
+                    <article class="product-card"
+                        data-category="haircare">
+
+                        <button class="wishlist-button"
+                            aria-label="Add to wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <div class="product-image-placeholder">
+    <img src="https://biomnibeauty.com/cdn/shop/files/Biomni-Conditioning-Mask-1.jpg?v=1744944782"
+         alt="Deep conditioning hair mask">
+</div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">HAIRCARE</span>
+
+                            <h4>Deep Conditioning Hair Mask</h4>
+
+                            <div class="product-rating">
+                                ⭐⭐⭐⭐⭐ <span>(112)</span>
+                            </div>
+
+                            <div class="product-price">
+                                Rs. 1,450
+                            </div>
+
+                            <p class="stock-status">In Stock</p>
+
+                            <button class="add-cart-button">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+                <!-- Empty Search Results -->
+
+                <div class="no-products" id="no-products" hidden>
+
+                    <i class="fa-solid fa-box-open"></i>
+
+                    <h3>No Products Found</h3>
+
+                    <p>Try searching for another beauty product.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SHOPPING CART SECTION
+        ================================== -->
+
+        <section class="cart-section" id="cart">
+
+            <h2>
+                <i class="fa-solid fa-cart-shopping"></i>
+                Your Shopping Cart
+            </h2>
+
+            <div id="cart-items">
+
+                <p class="empty-cart">
+                    Your shopping cart is currently empty.
+                </p>
+
+            </div>
+
+            <div class="cart-summary">
+
+                <h3>
+                    Total:
+                    <span id="cart-total">Rs. 0</span>
+                </h3>
+
+                <button id="checkout-button">
+                    Proceed to Checkout
+                </button>
+
+            </div>
+
+        </section>
+
+
+<!-- PRODUCT DETAILS MODAL -->
+
+<div class="modal-overlay" id="product-modal" hidden>
+
+    <div class="modal-box">
+
+        <button class="modal-close" id="close-product-modal"
+            aria-label="Close product details">
+            &times;
+        </button>
+
+        <div class="product-modal-content">
+
+            <div class="modal-product-image" id="modal-product-image">
+            </div>
+
+            <div class="modal-product-details">
+
+                <span class="product-category" id="modal-category">
+                    SKINCARE
+                </span>
+
+                <h2 id="modal-product-name">Product Name</h2>
+
+                <div class="product-rating" id="modal-rating"></div>
+
+                <h3 id="modal-price">Rs. 0</h3>
+
+                <p id="modal-description">
+                    Product description will appear here.
+                </p>
+
+                <p class="stock-status">In Stock</p>
+
+                <button class="add-cart-button" id="modal-add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal-overlay" id="checkout-modal" hidden>
+
+    <div class="modal-box checkout-box">
+
+        <button class="modal-close" id="close-checkout-modal"
+            aria-label="Close checkout">
+            &times;
+        </button>
+
+        <h2>Complete Your Order</h2>
+
+        <p class="checkout-subtitle">
+            Please provide your delivery information.
+        </p>
+
+        <form id="checkout-form">
+
+            <div class="checkout-form-group">
+
+                <label for="customer-name">Full Name</label>
+
+                <input type="text" id="customer-name"
+                    placeholder="Enter your full name"
+                    required minlength="2">
+
+            </div>
+
+            <div class="checkout-form-group">
+
+                <label for="customer-email">Email Address</label>
+
+                <input type="email" id="customer-email"
+                    placeholder="example@email.com"
+                    required>
+
+            </div>
+
+            <div class="checkout-form-group">
+
+                <label for="customer-phone">Phone Number</label>
+
+                <input type="tel" id="customer-phone"
+                    placeholder="Enter your phone number"
+                    required pattern="[0-9+\s()-]{7,20}">
+
+            </div>
+
+            <div class="checkout-form-group">
+
+                <label for="customer-address">Delivery Address</label>
+
+                <textarea id="customer-address"
+                    placeholder="Enter your complete delivery address"
+                    required minlength="8" rows="3"></textarea>
+
+            </div>
+
+            <div class="checkout-form-group">
+
+                <label for="payment-method">Payment Method</label>
+
+                <select id="payment-method" required>
+
+                    <option value="Cash on Delivery">
+                        Cash on Delivery
+                    </option>
+
+                    <option value="Online Payment (Demo)">
+                        Online Payment (Demo Only)
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="checkout-order-summary">
+
+                <h3>Order Summary</h3>
+
+                <div id="checkout-order-items"></div>
+
+                <div class="checkout-total">
+                    <strong>Total Amount</strong>
+                    <strong id="checkout-final-total">
+                        Rs. 0
+                    </strong>
+                </div>
+
+            </div>
+
+            <button type="submit" class="place-order-button">
+                Place Demo Order
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p class="demo-notice">
+                Demonstration checkout only. No actual payment
+                or delivery order will be processed.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>GlowCart<span>.</span></h2>
+
+                <p>
+                    Your everyday destination for beauty,
+                    skincare and personal care.
+                </p>
+            </div>
+
+            <div>
+                <h4>Customer Support</h4>
+                <p>Contact Us</p>
+                <p>Shipping Information</p>
+                <p>Return Policy</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <p>About Us</p>
+                <p>Best Sellers</p>
+                <p>Special Offers</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 GlowCart. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
